@@ -6,7 +6,7 @@
 <title>WEBHEAD CLUB — Personal Yearbook Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f3e6c8;--ink:#171b2b;--red:#d82e35;--blue:#2456a6;
@@ -94,8 +94,8 @@ button{font:inherit}
 .caption-band{background:var(--yellow);border-bottom:2px solid var(--ink);padding:8px 20px;text-align:center;font:900 10px 'DM Mono',monospace;letter-spacing:2px}
 .invite-content{position:relative;z-index:1;padding:20px 24px 22px}
 .recipient{font:500 10px 'DM Mono',monospace;letter-spacing:2px;color:var(--blue)}
-.recipient strong{display:block;margin-top:6px;font:900 16px 'Be Vietnam Pro',sans-serif;letter-spacing:.5px;color:var(--ink)}
-.sender{font:clamp(30px,7vw,42px) 'Permanent Marker',cursive;color:var(--red);margin:10px 0 12px;transform:rotate(-2deg);transform-origin:left}
+.recipient strong{display:block;margin-top:8px;font:800 clamp(20px,4.7vw,26px)/1.2 'Playfair Display',serif;letter-spacing:.35px;color:var(--red);text-shadow:1px 2px 0 #f5c94b66;text-wrap:balance}
+.sender{font:900 clamp(32px,7.2vw,46px)/1.08 'Anton',sans-serif;letter-spacing:1.2px;color:var(--red);margin:10px 0 12px;transform:none;transform-origin:left;text-shadow:2px 2px 0 #f5c94b66}
 .message{font:14px/1.75 Georgia,serif;color:#39372f;margin-bottom:18px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .info-item{background:var(--cream);border:1.5px solid var(--ink);padding:12px 9px;text-align:center;box-shadow:3px 3px 0 #171b2b22}
@@ -194,6 +194,112 @@ button{font:inherit}
 @keyframes buttonThrob{0%{box-shadow:0 0 0 0 #f5c94b99}75%,100%{box-shadow:0 0 0 17px #f5c94b00}}
 .backdrop::before,.backdrop::after{filter:drop-shadow(0 0 24px #f5c94b88)}
 @media(prefers-reduced-motion:reduce){.hero-spider,.sun,.poster-frame,.start,.music{animation:none!important}}
+
+
+/* Thiệp hòa vào nền trang: bỏ lớp giấy bên ngoài, giữ nội dung và hình minh họa */
+.poster{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  animation:poster .9s both;
+}
+.poster:hover{transform:none!important;box-shadow:none!important}
+.poster-frame{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+.poster-frame:before{display:none!important}
+.issue{border-bottom-color:#f3e6c8;color:#f3e6c8}
+.headline{color:#fff7e5}
+.subline,.recipient{color:#f5c94b}
+.message{color:#f3e6c8}
+.info-item{
+  background:#10182788;
+  border-color:#f3e6c899;
+  color:#fff7e5;
+  box-shadow:none;
+}
+.info-item strong{color:#fff7e5}
+.sign{border-top-color:#f3e6c899;color:#e8d9bc}
+.sign b{color:#f5c94b}
+
+
+/* REDESIGN THIEP: dong bo voi nen comic toi, chi tac dong khu vuc thiep */
+.invitation{position:relative;isolation:isolate}
+.poster{width:min(920px,94vw)!important;margin:0 auto!important;padding:clamp(18px,3.5vw,42px)!important;background:linear-gradient(145deg,rgba(18,29,48,.82),rgba(7,13,25,.72))!important;border:1px solid rgba(245,201,75,.42)!important;border-radius:22px!important;box-shadow:0 22px 70px rgba(0,0,0,.35),inset 0 0 35px rgba(245,201,75,.035)!important;backdrop-filter:blur(8px);overflow:hidden}
+.poster:before{content:"";position:absolute;inset:10px;border:1px solid rgba(245,201,75,.15);border-radius:15px;pointer-events:none}
+.poster-frame{position:relative!important;max-width:100%;padding:clamp(8px,2vw,22px)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.poster-head{position:relative;text-align:center;padding-bottom:18px}
+.issue{display:flex;justify-content:space-between;gap:12px;font-size:clamp(9px,1.3vw,12px);letter-spacing:.16em;border-bottom:1px solid rgba(245,201,75,.45);padding-bottom:12px}
+.headline{font-size:clamp(34px,6vw,68px)!important;line-height:.98!important;letter-spacing:.045em!important;text-shadow:0 4px 22px rgba(0,0,0,.45)}
+.subline{font-size:clamp(10px,1.5vw,13px);letter-spacing:.22em}
+.hero-art{margin:10px auto 0!important;max-width:570px}
+.caption-band{margin:8px auto 24px!important;max-width:570px;border-top:1px solid rgba(245,201,75,.3);border-bottom:1px solid rgba(245,201,75,.3);background:rgba(245,201,75,.055)!important;letter-spacing:.18em}
+.invite-content{max-width:720px;margin:0 auto}
+.recipient{letter-spacing:.16em;font-size:12px;text-align:center}
+.recipient strong{display:block;margin-top:7px;font-size:clamp(23px,4vw,38px);letter-spacing:.05em;color:#fff7e5;text-shadow:0 0 18px rgba(245,201,75,.18)}
+.sender{text-align:center;margin:15px 0 7px;color:#f5c94b;font-size:clamp(12px,1.8vw,16px);letter-spacing:.2em}
+.rsvp-result{text-align:center;color:#e8d9bc;font-size:11px;letter-spacing:.1em;margin-bottom:22px}
+.message{max-width:650px;margin:0 auto 24px!important;font-size:clamp(14px,1.7vw,17px);line-height:1.9!important;text-align:center;color:#f1eadb!important}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+.info-item{min-height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px 12px!important;border:1px solid rgba(245,201,75,.28)!important;border-radius:12px!important;background:rgba(4,10,20,.38)!important}
+.info-item label{font-size:10px;letter-spacing:.14em;color:#cbbf9f!important;margin-bottom:8px}
+.info-item strong{font-size:clamp(13px,1.7vw,17px);line-height:1.35;color:#fff7e5!important}
+.sign{margin-top:25px!important;letter-spacing:.18em;font-size:11px;display:flex;justify-content:center;gap:15px;align-items:center}
+.footer{margin-top:28px!important;letter-spacing:.2em}
+@media(max-width:600px){.poster{width:94vw!important;padding:12px!important;border-radius:16px!important}.poster-frame{padding:8px 4px!important}.issue{letter-spacing:.08em}.info{grid-template-columns:1fr;gap:8px!important}.info-item{min-height:68px}.message{text-align:left}.poster:before{inset:6px}}
+
+
+/* Polish invitation + balanced event details; remove pointer-following stars */
+.cursor-spark{display:none!important}
+.poster{border-color:rgba(245,201,75,.62)!important;box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 0 1px rgba(245,201,75,.10),inset 0 0 42px rgba(245,201,75,.06)!important}
+.poster:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(245,201,75,.10),transparent 55%);z-index:-1}
+.poster-head{padding-bottom:22px}
+.headline{text-shadow:0 0 2px rgba(245,201,75,.45),0 5px 24px rgba(0,0,0,.55)!important}
+.caption-band{padding:12px 16px!important;border-radius:8px;line-height:1.6}
+.info{align-items:stretch;gap:14px!important}
+.info-item{min-height:112px!important;position:relative;overflow:hidden;border-color:rgba(245,201,75,.38)!important;background:linear-gradient(145deg,rgba(21,34,54,.88),rgba(5,11,22,.75))!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.15)!important}
+.info-item:before{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,#f5c94b,transparent);opacity:.75}
+.info-item label{letter-spacing:.16em!important;color:#e1c878!important}
+.info-item strong{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){.info{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.info-item{min-height:88px!important;padding:10px 6px!important}.info-item label{font-size:8px!important;letter-spacing:.06em!important}.info-item strong{font-size:12px!important}}
+@media(max-width:390px){.info{grid-template-columns:1fr!important}.info-item{min-height:70px!important}}
+
+
+/* Readability and balance pass: invitation card only */
+.poster{color:#f7f3e8!important;background:linear-gradient(145deg,rgba(15,25,43,.96),rgba(8,14,27,.94))!important}
+.poster:before{border-color:rgba(245,201,75,.22)!important}
+.issue{color:#e7dbaF!important;justify-content:center!important;flex-wrap:wrap;text-align:center}
+.headline{color:#f7e8b0!important;text-shadow:0 3px 18px rgba(0,0,0,.65)!important}
+.subline{color:#e7e2d6!important}
+.caption-band{color:#f3e6bd!important;background:rgba(245,201,75,.09)!important;border-color:rgba(245,201,75,.38)!important}
+.recipient{color:#f0d77d!important;font-size:clamp(12px,1.5vw,15px)!important;line-height:1.6}
+.recipient strong{color:#fffaf0!important;font-size:clamp(25px,4.2vw,42px)!important;line-height:1.2!important;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.65)!important}
+.sender{color:#f5ce61!important;font-weight:700}
+.rsvp-result{display:inline-block;max-width:100%;margin:10px auto 24px!important;padding:10px 18px;border:1px solid rgba(245,201,75,.28);border-radius:999px;background:rgba(5,10,20,.68);color:#f3e8cf!important;line-height:1.5}
+.rsvp-result strong{color:#ff9999!important}
+.message{color:#f5f0e6!important;text-shadow:0 1px 4px #0008}
+.info{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.info-item{min-height:92px!important;padding:16px!important;background:rgba(21,34,54,.92)!important;border:1px solid rgba(245,201,75,.42)!important;border-radius:14px!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.2)!important}
+.info-item:last-child{grid-column:1/-1}
+.info-item label{font-size:10px!important;letter-spacing:.13em!important;color:#e8d18a!important}
+.info-item strong{font-size:clamp(15px,1.8vw,19px)!important;color:#fffaf0!important;line-height:1.4!important}
+.info-item:before{left:28%;right:28%;opacity:.55}
+.sign{color:#e8dbaF!important;flex-wrap:wrap;text-align:center;line-height:1.7}
+@media(max-width:600px){
+ .info{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .info-item{min-height:78px!important;padding:12px 8px!important}
+ .info-item label{font-size:9px!important;letter-spacing:.06em!important}
+ .info-item strong{font-size:13px!important}
+ .info-item:last-child{grid-column:1/-1}
+ .rsvp-result{border-radius:12px;padding:9px 12px}
+}
+@media(max-width:360px){.info{grid-template-columns:1fr!important}.info-item:last-child{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -255,7 +361,7 @@ button{font:inherit}
         <div class="recipient">THIS INVITATION IS FOR
           <strong id="printedName">NGUYỄN VĂN A</strong>
         </div>
-        <div class="sender">PHÚC LÂM</div>
+        <div class="sender">NGUYỄN PHÚC LÂM</div>
         <div class="rsvp-result" id="printedRsvp">RSVP · <strong>CHƯA CÓ PHẢN HỒI</strong></div>
         <p class="message">
           Thanh xuân của chúng ta đã đi qua thật nhiều câu chuyện đáng nhớ.
@@ -267,7 +373,7 @@ button{font:inherit}
         <div class="info">
           <div class="info-item"><label>DATE / NGÀY</label><strong>20 / 12</strong></div>
           <div class="info-item"><label>TIME / GIỜ</label><strong>09:00 AM</strong></div>
-          <div class="info-item"><label>LOCATION / ĐỊA ĐIỂM</label><strong>THPT CMA</strong></div>
+          <div class="info-item"><label>LOCATION / ĐỊA ĐIỂM</label><strong>THPT CHƯƠNG MỸ A</strong></div>
         </div>
         <div class="sign"><b>✦</b><span>FRIENDS · MEMORIES · FOREVER</span><b>✦</b></div>
       </div>
@@ -314,6 +420,14 @@ recipientForm.addEventListener('submit',(event)=>{
   const name=document.getElementById('recipientName').value.trim();
   const attendance=recipientForm.querySelector('input[name="attendance"]:checked');
   if(!name||!attendance)return;
+
+  // Gửi phản hồi đến Apps Script để nhận thông báo email; không thay đổi giao diện.
+  fetch('https://script.google.com/macros/s/AKfycbzKxCUSc2yhBfrsAESgTgKVstkKXL2K8fWOaTH0iLPelK1RUn_rrpwcSRP_cQn2Z9hipg/exec',{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:JSON.stringify({name:name,rsvp:attendance.value})
+  }).catch(error=>console.error('Không gửi được phản hồi:',error));
 
   entered=true;
   // Phát nhạc ngay trong thao tác xác nhận của người dùng để giảm khả năng bị trình duyệt chặn autoplay.
@@ -400,21 +514,6 @@ themeMusic.addEventListener('ended',()=>{
     item.style.fontSize=(22+Math.random()*34)+'px';
     layer.appendChild(item);
   }
-
-  let lastSpark=0;
-  window.addEventListener('pointermove',event=>{
-    const now=performance.now();
-    if(now-lastSpark<42)return;
-    lastSpark=now;
-    const spark=document.createElement('span');
-    spark.className='cursor-spark';
-    spark.textContent=Math.random()>.5?'✦':'✧';
-    spark.style.fontSize=(22+Math.random()*16)+'px';
-    spark.style.left=event.clientX+'px';
-    spark.style.top=event.clientY+'px';
-    document.body.appendChild(spark);
-    spark.addEventListener('animationend',()=>spark.remove(),{once:true});
-  },{passive:true});
 
   let scrollTick=false;
   window.addEventListener('scroll',()=>{
